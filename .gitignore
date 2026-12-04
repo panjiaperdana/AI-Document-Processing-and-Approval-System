@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Local database
+*.db
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+
+# Temporary exports
+*.tmp
+
+# n8n local data
+n8n_data/
+
+# Python cache
+__pycache__/

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Document Processing & Approval System
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        AI Document Processing &
+        Approval System
+    </h1>
+
+    <div class="tabs">
+
+        <button
+            class="tab-btn active"
+            onclick="showTab('uploadTab', this)"
+        >
+            📄 Upload Document
+        </button>
+
+        <button
+            class="tab-btn"
+            onclick="showTab('queueTab', this)"
+        >
+            📋 Approval Queue
+        </button>
+		
+		<button
+			class="tab-btn"
+			onclick="showTab('riskTab', this)"
+		>
+			⚠️ Risk Assessment
+		</button>
+		
+		<button
+			class="tab-btn"
+			onclick="showTab('searchTab', this)"
+		>
+			🔎 Document Search
+		</button>
+		
+		<button
+			class="tab-btn"
+			onclick="showTab('dashboardTab', this)"
+		>
+			📊 Dashboard
+		</button>
+
+    </div>
+
+    <!-- =========================
+         UPLOAD TAB
+    ========================== -->
+
+    <div
+        id="uploadTab"
+        class="tab-content active"
+    >
+
+        <div class="upload-card">
+
+            <h2>
+                Upload Document
+            </h2>
+
+            <p>
+                Supported document types:
+                Invoice, Purchase Order,
+                Expense Claim, Contract
+            </p>
+
+            <input
+                type="file"
+                id="document"
+                accept=".pdf"
+            >
+
+            <button
+                id="uploadButton"
+            >
+                Upload & Process
+            </button>
+
+        </div>
+
+        <div
+            id="result"
+            class="result-card"
+        >
+
+            <div class="empty-state">
+
+                <h3>
+                    No Document Processed
+                </h3>
+
+                <p>
+                    Upload a PDF document to start AI analysis.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         APPROVAL QUEUE TAB
+    ========================== -->
+
+    <div
+        id="queueTab"
+        class="tab-content"
+    >
+
+        <div class="queue-card">
+
+            <div class="queue-header">
+
+                <h2>
+                    Approval Queue
+                </h2>
+
+                <button
+                    id="refreshQueue"
+                    type="button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+            <p class="queue-description">
+
+                Review pending documents and
+                approve or reject requests.
+
+            </p>
+
+            <div
+                id="documentsList"
+            >
+
+                <div class="empty-state">
+
+                    <h3>
+                        No Documents Loaded
+                    </h3>
+
+                    <p>
+                        Click Refresh to load pending approvals.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+	
+    <!-- =========================
+         APPROVAL QUEUE TAB
+    ========================== -->
+	
+	<div
+		id="riskTab"
+		class="tab-content"
+	>
+
+		<div class="queue-card">
+
+			<h2>
+				AI Risk Assessment
+			</h2>
+
+			<p class="queue-description">
+
+				Select a document from the
+				approval queue to analyze risk.
+
+			</p>
+
+			<div id="riskResult">
+
+				No assessment generated yet.
+
+			</div>
+
+		</div>
+
+	</div>
+	
+    <!-- =========================
+         SEARCH TAB
+    ========================== -->
+	
+	<div
+		id="searchTab"
+		class="tab-content"
+	>
+
+		<div class="queue-card">
+
+			<h2>
+				AI Document Search Agent
+			</h2>
+
+			<p class="queue-description">
+
+				Search documents using
+				natural language.
+
+			</p>
+
+			<textarea
+				id="searchPrompt"
+				placeholder="Examples:
+
+	Find invoice from SuperStore
+
+	Show pending documents
+
+	Find documents above 10000
+
+	Show approved invoices"
+			></textarea>
+
+			<button
+				id="searchButton"
+			>
+				Search Documents
+			</button>
+
+			<div
+				id="searchResults"
+			>
+
+				No search executed yet.
+
+			</div>
+
+		</div>
+
+	</div>
+
+    <!-- =========================
+         DASHBOARD TAB
+    ========================== -->
+	
+	<div
+		id="dashboardTab"
+		class="tab-content"
+	>
+
+		<div class="dashboard-grid">
+
+			<div class="dashboard-card">
+
+				<h3>
+					Total Documents
+				</h3>
+
+				<span id="totalDocuments">
+					0
+				</span>
+
+			</div>
+
+			<div class="dashboard-card">
+
+				<h3>
+					Pending
+				</h3>
+
+				<span id="pendingDocuments">
+					0
+				</span>
+
+			</div>
+
+			<div class="dashboard-card">
+
+				<h3>
+					Approved
+				</h3>
+
+				<span id="approvedDocuments">
+					0
+				</span>
+
+			</div>
+
+			<div class="dashboard-card">
+
+				<h3>
+					Rejected
+				</h3>
+
+				<span id="rejectedDocuments">
+					0
+				</span>
+
+			</div>
+
+			<div class="dashboard-card">
+
+				<h3>
+					Duplicates
+				</h3>
+
+				<span id="duplicateDocuments">
+					0
+				</span>
+
+			</div>
+
+			<div class="dashboard-card">
+
+				<h3>
+					High Risk
+				</h3>
+
+				<span id="highRiskDocuments">
+					0
+				</span>
+
+			</div>
+
+		</div>
+
+		<div class="dashboard-section">
+
+			<h2>
+				Document Type Distribution
+			</h2>
+
+			<div id="typeDistribution">
+			</div>
+
+		</div>
+
+		<div class="dashboard-section">
+
+			<h2>
+				Risk Distribution
+			</h2>
+
+			<div id="riskDistribution">
+			</div>
+
+		</div>
+
+	</div>
+
+</div>
+
+<div
+    id="toast"
+    class="toast"
+>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
